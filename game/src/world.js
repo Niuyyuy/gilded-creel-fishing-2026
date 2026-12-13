@@ -65,15 +65,15 @@ export const RARITY_COLOR = {
 export const SHOP = [
   { id: 'rod', name: 'Rod', icon: 'rod', max: 4,
     desc: ['Willow switch', 'Split-cane rod', 'Carbon rod', 'Gilded rod', 'Master rod'],
-    effect: 'Reel faster, calmer tension',
+    effect: 'Reels faster, calmer',
     prices: [40, 90, 180, 320] },
   { id: 'lure', name: 'Lure', icon: 'lure', max: 4,
     desc: ['Bread ball', 'Worm cluster', 'Amber spinner', 'Moon spoon', 'Gilded fly'],
-    effect: 'Faster bites, rarer fish',
+    effect: 'Quicker bites, rarer fish',
     prices: [35, 80, 160, 300] },
   { id: 'line', name: 'Line', icon: 'line', max: 4,
     desc: ['Twine', 'Braided line', 'Silk-steel line', 'Storm line', 'Unbreaking line'],
-    effect: 'Wider safe tension zone',
+    effect: 'Wider safe zone',
     prices: [30, 70, 150, 280] },
 ];
 

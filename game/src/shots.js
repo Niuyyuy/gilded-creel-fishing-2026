@@ -27,7 +27,7 @@ export function stageShot(st, name) {
     st.hour = 7.4; st.phase = 'landed'; st.phaseT = 0.45; st.bend = 0.72;
     st.catchInfo = { species: lantern, name: lantern.name, rarity: lantern.rarity,
       kg: 1.94, coins: 62, fight: 0.7, junk: false, id: 'lantern', blurb: lantern.blurb };
-    st.fish = { x: 838, y: 252, size: 168, dir: -1, leap: 1, angle: -0.5 };
+    st.fish = { x: 988, y: 300, size: 154, dir: -1, leap: 1, angle: -0.46 };
     st.banner = { title: 'Lantern Trout', sub: 'Uncommon  ·  1.94 kg  ·  +62 coins',
       blurb: lantern.blurb, color: '#7fd08a' };
     st.message = 'Caught! Caught: 7 in the creel — and this Lantern Trout makes the day.';
@@ -39,7 +39,7 @@ export function stageShot(st, name) {
       kg: 4.6, coins: 285, fight: 0.95, junk: false, id: 'storm', blurb: storm.blurb };
     st.fish = { x: 872, y: 468, size: 158, dir: 1, leap: 0 };
     st.bobber = { x: 872, y: 420, tx: 872, ty: 420, landed: true };
-    st.message = 'Hold to reel — keep tension in the green. It is about to surge!';
+    st.message = 'Hold to reel — stay in the green!';
   } else if (name === 'log') {
     st.hour = 15.8; st.phase = 'aim'; st.panel = 'logshop'; st.bend = 0.3;
     st.fish = { x: 374, y: 240, size: 112, dir: -1, leap: 1, angle: -0.42 };
@@ -53,7 +53,7 @@ export function stageShot(st, name) {
     st.log.storm = { count: 1, kg: 4.6, best: 4.6 };
     st.log.gilded = { count: 1, kg: 2.3, best: 2.3 };
     st.best = { name: 'Storm Sturgeon', kg: 4.6 };
-    st.fish = { x: 1082, y: 262, size: 150, dir: -1, leap: 1, angle: -0.48 };
+    st.fish = { x: 1104, y: 362, size: 146, dir: -1, leap: 1, angle: -0.44 };
     st.catchInfo = { species: SPECIES.find((s) => s.id === 'gilded'),
       name: 'Gilded Koi', rarity: 'Legendary', kg: 2.3, coins: 322,
       fight: 1.05, junk: false, id: 'gilded', blurb: 'The lake keeps one bright secret.' };

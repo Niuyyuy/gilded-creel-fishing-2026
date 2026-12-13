@@ -374,17 +374,17 @@ function drawHud(t) {
 }
 
 function drawBottomBar(t) {
-  ctx.fillStyle = 'rgba(18,28,38,0.94)'; ctx.fillRect(0, 648, W, 72);
-  ctx.fillStyle = '#c9a86a'; ctx.fillRect(0, 648, W, 3);
-  uiText(ctx, st.message, 24, 674, 20, '#f2e8ce', 'left', 700);
+  ctx.fillStyle = 'rgba(18,28,38,0.94)'; ctx.fillRect(0, 632, W, 88);
+  ctx.fillStyle = '#c9a86a'; ctx.fillRect(0, 632, W, 3);
+  uiText(ctx, st.message, 24, 656, st.phase === 'fight' ? 18 : 19, '#f2e8ce', 'left', 700);
   const rodName = SHOP[0].desc[st.gear.rod], lureName = SHOP[1].desc[st.gear.lure];
   uiText(ctx, 'Rod: ' + rodName + '   ·   Lure: ' + lureName + '   ·   Line Lv ' + (st.gear.line + 1),
-    24, 702, 16, '#8fb0bc', 'left', 600);
+    24, 684, 15, '#8fb0bc', 'left', 600);
   if (st.phase === 'fight') drawFightMeters();
   else {
-    drawButton(892, 660, 112, 48, '📖 Log (L)', st.panel === 'log');
-    drawButton(1016, 660, 112, 48, '🛒 Shop (B)', st.panel === 'shop');
-    drawButton(1140, 660, 116, 48, '❓ Help (H)', st.panel === 'help');
+    drawButton(892, 652, 112, 48, '📖 Log (L)', st.panel === 'log');
+    drawButton(1016, 652, 112, 48, '🛒 Shop (B)', st.panel === 'shop');
+    drawButton(1140, 652, 116, 48, '❓ Help (H)', st.panel === 'help');
   }
 }
 function drawButton(x, y, w, h, label, active) {
@@ -394,32 +394,32 @@ function drawButton(x, y, w, h, label, active) {
 }
 
 function drawFightMeters() {
-  // tension meter with labelled zones
-  const x = 560, y = 662, w = 430, h = 22;
+  // tension meter with labelled zones, stacked above the reel state
+  const x = 540, y = 660, w = 400, h = 20;
   const safeHi = 0.72 + st.gear.line * 0.045;
-  uiText(ctx, 'LINE TENSION', x, y - 2, 15, '#ffe9a3', 'left', 800);
-  ctx.fillStyle = '#2c3a44'; rr(ctx, x, y + 8, w, h, 9); ctx.fill();
-  ctx.fillStyle = '#3d7a96'; rr(ctx, x, y + 8, w * 0.3, h, 9); ctx.fill();
-  ctx.fillStyle = '#57b368'; ctx.fillRect(x + w * 0.3, y + 8, w * (safeHi - 0.3), h);
-  ctx.fillStyle = '#e0a83a'; ctx.fillRect(x + w * safeHi, y + 8, w * (0.9 - safeHi), h);
-  ctx.fillStyle = '#d23b2e'; rr(ctx, x + w * 0.9, y + 8, w * 0.1, h, 9); ctx.fill();
-  uiText(ctx, 'slack', x + w * 0.15, y + 19, 13, '#ffffff', 'center', 700);
-  uiText(ctx, 'GREEN = SAFE', x + w * (0.3 + safeHi) / 2, y + 19, 14, '#ffffff', 'center', 900);
-  uiText(ctx, 'SNAP!', x + w * 0.95, y + 19, 13, '#ffffff', 'center', 900);
+  uiText(ctx, 'LINE TENSION', x, 648, 14, '#ffe9a3', 'left', 800);
+  ctx.fillStyle = '#2c3a44'; rr(ctx, x, y, w, h, 9); ctx.fill();
+  ctx.fillStyle = '#3d7a96'; rr(ctx, x, y, w * 0.3, h, 9); ctx.fill();
+  ctx.fillStyle = '#57b368'; ctx.fillRect(x + w * 0.3, y, w * (safeHi - 0.3), h);
+  ctx.fillStyle = '#e0a83a'; ctx.fillRect(x + w * safeHi, y, w * (0.9 - safeHi), h);
+  ctx.fillStyle = '#d23b2e'; rr(ctx, x + w * 0.9, y, w * 0.1, h, 9); ctx.fill();
+  uiText(ctx, 'slack', x + w * 0.15, y + 10, 12.5, '#ffffff', 'center', 700);
+  uiText(ctx, 'GREEN = SAFE', x + w * (0.3 + safeHi) / 2, y + 10, 13.5, '#ffffff', 'center', 900);
+  uiText(ctx, 'SNAP!', x + w * 0.95, y + 10, 12.5, '#ffffff', 'center', 900);
   const nx = x + clamp(st.tension, 0, 1) * w;
   ctx.fillStyle = '#ffffff';
-  ctx.beginPath(); ctx.moveTo(nx, y + 4); ctx.lineTo(nx - 8, y - 8); ctx.lineTo(nx + 8, y - 8); ctx.closePath(); ctx.fill();
-  ctx.fillRect(nx - 2, y + 6, 4, h + 4);
-  // distance + stamina
-  uiText(ctx, 'Distance ' + Math.max(0, Math.round(st.distance)) + ' m', 1016, 668, 18, '#ffffff', 'left', 800);
-  ctx.fillStyle = '#2c3a44'; rr(ctx, 1016, 682, 240, 13, 6); ctx.fill();
-  ctx.fillStyle = '#6db3f2'; rr(ctx, 1016, 682, Math.max(6, 240 * clamp(1 - st.distance / 130, 0, 1)), 13, 6); ctx.fill();
-  uiText(ctx, 'Fish stamina', 1016, 706, 14, '#bcd6de', 'left', 700);
-  ctx.fillStyle = '#2c3a44'; rr(ctx, 1116, 699, 140, 12, 6); ctx.fill();
-  ctx.fillStyle = st.stamina > 0.35 ? '#ffd54a' : '#ff7a5c';
-  rr(ctx, 1116, 699, Math.max(5, 140 * st.stamina), 12, 6); ctx.fill();
-  uiText(ctx, st.holding ? 'REELING…' : 'HOLD click / Space to reel', 560, 706, 16,
+  ctx.beginPath(); ctx.moveTo(nx, y - 2); ctx.lineTo(nx - 7, y - 11); ctx.lineTo(nx + 7, y - 11); ctx.closePath(); ctx.fill();
+  ctx.fillRect(nx - 2, y - 2, 4, h + 4);
+  uiText(ctx, st.holding ? 'REELING…' : 'HOLD click / Space to reel', x, 698, 16,
     st.holding ? '#7fd08a' : '#ffe9a3', 'left', 800);
+  // distance + stamina, each on its own row
+  uiText(ctx, 'Distance ' + Math.max(0, Math.round(st.distance)) + ' m', 972, 648, 16, '#ffffff', 'left', 800);
+  ctx.fillStyle = '#2c3a44'; rr(ctx, 972, 660, 284, 12, 6); ctx.fill();
+  ctx.fillStyle = '#6db3f2'; rr(ctx, 972, 660, Math.max(6, 284 * clamp(1 - st.distance / 130, 0, 1)), 12, 6); ctx.fill();
+  uiText(ctx, 'Fish stamina', 972, 694, 14, '#bcd6de', 'left', 700);
+  ctx.fillStyle = '#2c3a44'; rr(ctx, 1078, 688, 178, 12, 6); ctx.fill();
+  ctx.fillStyle = st.stamina > 0.35 ? '#ffd54a' : '#ff7a5c';
+  rr(ctx, 1078, 688, Math.max(5, 178 * st.stamina), 12, 6); ctx.fill();
 }
 
 function drawBanner() {
@@ -448,19 +448,19 @@ function drawLogShop() {
 }
 
 function drawLogRows(x, y, w) {
-  uiText(ctx, 'Species', x, y, 16, '#8a5f36', 'left', 800);
-  uiText(ctx, 'Caught', x + w - 150, y, 16, '#8a5f36', 'center', 800);
-  uiText(ctx, 'Best', x + w - 52, y, 16, '#8a5f36', 'center', 800);
+  uiText(ctx, 'Species', x, y, 15, '#8a5f36', 'left', 800);
+  uiText(ctx, 'Caught', x + w - 104, y, 15, '#8a5f36', 'center', 800);
+  uiText(ctx, 'Best', x + w - 34, y, 15, '#8a5f36', 'center', 800);
   SPECIES.forEach((sp, i) => {
     const ry = y + 30 + i * 36;
     const entry = st.log[sp.id];
     if (i % 2 === 0) { ctx.fillStyle = 'rgba(138,95,54,0.10)'; rr(ctx, x - 6, ry - 16, w + 12, 33, 8); ctx.fill(); }
     drawFishShape(ctx, x + 34, ry, 52, 1, entry ? sp.body : '#b9b2a2', entry ? sp.fin : '#9a9484', 2, entry ? sp.pattern : null, !entry);
-    uiText(ctx, entry ? sp.name : '??? — not caught yet', x + 72, ry - 7, 18,
+    uiText(ctx, entry ? sp.name : '??? — not caught yet', x + 70, ry - 7, 15.5,
       entry ? '#3a2a16' : '#9a8f7a', 'left', 800);
-    uiText(ctx, sp.rarity + ' · ' + ZONE_LABEL[sp.zone], x + 72, ry + 11, 13.5, RARITY_COLOR[sp.rarity] === '#b8c4c0' ? '#7a8a84' : shadeText(sp.rarity), 'left', 700);
-    uiText(ctx, entry ? '× ' + entry.count : '× 0', x + w - 150, ry, 20, '#3a2a16', 'center', 900);
-    uiText(ctx, entry ? entry.best.toFixed(2) + ' kg' : '—', x + w - 52, ry, 17, '#6e4a2a', 'center', 700);
+    uiText(ctx, sp.rarity + ' · ' + ZONE_LABEL[sp.zone], x + 70, ry + 11, 12.5, RARITY_COLOR[sp.rarity] === '#b8c4c0' ? '#7a8a84' : shadeText(sp.rarity), 'left', 700);
+    uiText(ctx, entry ? '× ' + entry.count : '× 0', x + w - 104, ry, 19, '#3a2a16', 'center', 900);
+    uiText(ctx, entry ? entry.best.toFixed(2) + ' kg' : '—', x + w - 34, ry, 15.5, '#6e4a2a', 'center', 700);
   });
 }
 function shadeText(rarity) {
@@ -471,29 +471,29 @@ function drawShopRows(x, y, w) {
   coinIcon(ctx, x + 14, y, 12);
   uiText(ctx, 'You have ' + st.coins + ' coins', x + 34, y, 19, '#6e4a2a', 'left', 800);
   SHOP.forEach((item, i) => {
-    const ry = y + 34 + i * 118;
+    const ry = y + 30 + i * 108;
     const lvl = st.gear[item.id];
     const maxed = lvl >= item.max;
     const price = maxed ? null : item.prices[lvl];
-    ctx.fillStyle = 'rgba(255,252,240,0.75)'; rr(ctx, x, ry, w, 104, 13); ctx.fill();
-    ctx.strokeStyle = '#c9a86a'; ctx.lineWidth = 2; rr(ctx, x, ry, w, 104, 13); ctx.stroke();
-    uiText(ctx, (i + 1) + '. ' + item.name + ' — ' + item.desc[lvl], x + 16, ry + 24, 20, '#3a2a16', 'left', 900);
-    uiText(ctx, item.effect, x + 16, ry + 50, 15.5, '#7a6a4e', 'left', 600);
+    ctx.fillStyle = 'rgba(255,252,240,0.75)'; rr(ctx, x, ry, w, 96, 13); ctx.fill();
+    ctx.strokeStyle = '#c9a86a'; ctx.lineWidth = 2; rr(ctx, x, ry, w, 96, 13); ctx.stroke();
+    uiText(ctx, (i + 1) + '. ' + item.name + ' — ' + item.desc[lvl], x + 14, ry + 20, 17.5, '#3a2a16', 'left', 900);
+    uiText(ctx, item.effect, x + 14, ry + 42, 14, '#7a6a4e', 'left', 600);
     for (let p = 0; p < item.max; p++) {
       ctx.fillStyle = p < lvl ? '#57b368' : '#d8cbb0';
-      rr(ctx, x + 16 + p * 34, ry + 66, 28, 12, 6); ctx.fill();
+      rr(ctx, x + 14 + p * 32, ry + 54, 26, 11, 5); ctx.fill();
     }
-    uiText(ctx, 'Lv ' + (lvl + 1) + '/' + (item.max + 1), x + 162, ry + 72, 15, '#6e4a2a', 'left', 800);
+    uiText(ctx, 'Lv ' + (lvl + 1) + '/' + (item.max + 1), x + 148, ry + 60, 14.5, '#6e4a2a', 'left', 800);
     if (maxed) {
-      uiText(ctx, 'MAX ✓', x + w - 16, ry + 52, 21, '#3d8a4a', 'right', 900);
+      uiText(ctx, 'MAX ✓', x + w - 14, ry + 66, 20, '#3d8a4a', 'right', 900);
     } else {
       const afford = st.coins >= price;
-      ctx.fillStyle = afford ? '#57b368' : '#c9bfa8'; rr(ctx, x + w - 128, ry + 30, 112, 46, 11); ctx.fill();
-      uiText(ctx, 'Buy · ' + price + '¢', x + w - 72, ry + 54, 19, '#ffffff', 'center', 900);
-      uiText(ctx, 'next: ' + item.desc[lvl + 1], x + w - 16, ry + 90, 13.5, '#7a6a4e', 'right', 600);
+      ctx.fillStyle = afford ? '#57b368' : '#c9bfa8'; rr(ctx, x + w - 110, ry + 48, 96, 38, 11); ctx.fill();
+      uiText(ctx, 'Buy · ' + price + '¢', x + w - 62, ry + 68, 17.5, '#ffffff', 'center', 900);
+      uiText(ctx, 'next: ' + item.desc[lvl + 1], x + 14, ry + 82, 13, '#7a6a4e', 'left', 600);
     }
   });
-  uiText(ctx, 'Press 1 / 2 / 3 to buy · B or Esc to close', x + w / 2, y + 34 + 3 * 118 + 2, 15, '#8a7a5c', 'center', 700);
+  uiText(ctx, 'Press 1 / 2 / 3 to buy · B or Esc to close', x + w / 2, y + 368, 14.5, '#8a7a5c', 'center', 700);
 }
 
 function drawHelp() {
@@ -536,8 +536,8 @@ function drawDayEnd(t) {
     uiText(ctx, a, x + 64, ry, 20, '#6e4a2a', 'left', 700);
     uiText(ctx, b, x + w - 64, ry, 21, '#3a2a16', 'right', 900);
   });
-  ctx.fillStyle = '#57b368'; rr(ctx, x + w / 2 - 130, y + h - 68, 260, 50, 13); ctx.fill();
-  uiText(ctx, '▶ Play again — new dawn', x + w / 2, y + h - 42, 21, '#ffffff', 'center', 900);
+  ctx.fillStyle = '#57b368'; rr(ctx, x + w / 2 - 164, y + h - 68, 328, 50, 13); ctx.fill();
+  uiText(ctx, '▶ Play again — new dawn', x + w / 2, y + h - 42, 20, '#ffffff', 'center', 900);
 }
 
 // ---------- input ----------
@@ -572,18 +572,18 @@ window.addEventListener('pointerup', releaseAction);
 function handleClick(x, y) {
   if (st.frozen) return false;
   if (st.phase === 'dayend') {
-    if (x > 506 && x < 774 && y > 492 && y < 542) { resetDay(); return true; }
+    if (x > 476 && x < 804 && y > 492 && y < 542) { resetDay(); return true; }
     return false;
   }
-  if (y > 660 && y < 708 && st.phase !== 'fight') {
+  if (y > 652 && y < 700 && st.phase !== 'fight') {
     if (x > 892 && x < 1004) { togglePanel('log'); return true; }
     if (x > 1016 && x < 1128) { togglePanel('shop'); return true; }
     if (x > 1140 && x < 1256) { togglePanel('help'); return true; }
   }
   if ((st.panel === 'shop') && x > 330 && x < 950) {
     for (let i = 0; i < 3; i++) {
-      const ry = 92 + 62 + 34 + i * 118;
-      if (y > ry + 30 && y < ry + 76 && x > 794) { buy(SHOP[i].id); return true; }
+      const ry = 92 + 62 + 30 + i * 108;
+      if (y > ry + 48 && y < ry + 86 && x > 816) { buy(SHOP[i].id); return true; }
     }
   }
   if (st.panel) { st.panel = null; return true; }
