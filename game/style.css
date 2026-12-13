@@ -1,0 +1,23 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #101c26 radial-gradient(1200px 600px at 50% -10%, #274b63, #101c26);
+  color: #d8e6ea;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 12px;
+}
+#stage { width: min(1280px, 100%); }
+#lake {
+  display: block; width: 100%; height: auto; aspect-ratio: 1280 / 720;
+  border-radius: 14px; border: 3px solid #c9a86a;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  cursor: crosshair; touch-action: none; user-select: none;
+  background: #274b63;
+}
+#lake:focus-visible { outline: 3px solid #ffd54a; outline-offset: 3px; }
+#hint {
+  margin-top: 10px; text-align: center; font-size: 14px; line-height: 1.5;
+  color: #9db8c2;
+}
+@media (max-height: 760px) { #hint { display: none; } body { padding: 0; } #lake { border-radius: 0; border: none; } }
