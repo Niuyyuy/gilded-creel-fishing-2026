@@ -494,12 +494,17 @@ export function quad(x0, y0, cx, cy, x1, y1, t) {
 }
 
 export function drawLine(c, tipX, tipY, fx, fy, taut, t) {
-  c.strokeStyle = taut > 0.55 ? 'rgba(255,250,235,0.95)' : 'rgba(240,246,250,0.8)';
-  c.lineWidth = taut > 0.55 ? 2.4 : 1.8;
   const sag = (1 - taut) * 64 + Math.sin(t * 2) * (1 - taut) * 4;
-  c.beginPath(); c.moveTo(tipX, tipY);
-  c.quadraticCurveTo((tipX + fx) / 2, Math.max(tipY, fy) + sag - 30, fx, fy);
-  c.stroke();
+  const path = () => {
+    c.beginPath(); c.moveTo(tipX, tipY);
+    c.quadraticCurveTo((tipX + fx) / 2, Math.max(tipY, fy) + sag - 30, fx, fy);
+  };
+  c.strokeStyle = 'rgba(28,42,54,0.4)';
+  c.lineWidth = taut > 0.55 ? 4.2 : 3.4;
+  path(); c.stroke();
+  c.strokeStyle = taut > 0.55 ? 'rgba(255,250,235,0.95)' : 'rgba(240,246,250,0.85)';
+  c.lineWidth = taut > 0.55 ? 2.4 : 1.8;
+  path(); c.stroke();
 }
 
 export function drawBobber(c, x, y, t, bite) {
