@@ -162,6 +162,21 @@ export function drawWater(c, st, t) {
     c.fillStyle = 'rgba(255,214,130,' + (0.16 + 0.3 * Math.abs(Math.sin(t * 2.2 + i))) + ')';
     c.fillRect(xx - wdt / 2, yy, wdt, 2.6);
   }
+  // twinkling sparkle crosses scattered over the surface
+  c.strokeStyle = 'rgba(255,244,200,0.85)'; c.lineWidth = 1.7; c.lineCap = 'round';
+  for (let i = 0; i < 26; i++) {
+    const tw = Math.sin(t * 2.6 + i * 2.39);
+    if (tw < 0.55) continue;
+    const xx = 420 + ((i * 197) % 820) + Math.sin(t + i) * 6;
+    const yy = WATER_Y + 14 + ((i * 89) % 280);
+    const r = 3 + tw * 4;
+    c.globalAlpha = (tw - 0.55) * 1.6;
+    c.beginPath();
+    c.moveTo(xx - r, yy); c.lineTo(xx + r, yy);
+    c.moveTo(xx, yy - r * 0.7); c.lineTo(xx, yy + r * 0.7);
+    c.stroke();
+  }
+  c.globalAlpha = 1;
   // gentle wavelets
   c.strokeStyle = 'rgba(210,240,248,0.28)'; c.lineWidth = 1.8;
   for (let i = 0; i < 34; i++) {
@@ -323,6 +338,43 @@ export function shade(hex, amt) {
   const n = parseInt(hex.slice(1), 16);
   const r = clamp((n >> 16) + amt, 0, 255), g = clamp(((n >> 8) & 255) + amt, 0, 255), b = clamp((n & 255) + amt, 0, 255);
   return 'rgb(' + r + ',' + g + ',' + b + ')';
+}
+
+// Faint cast-zone markers on the water while aiming: shallows by the dock,
+// the reed bed mid-lake, deep water far out. The aimed zone lights up gold.
+export function drawZoneMarkers(c, st, t) {
+  const zones = [
+    { id: 'shallows', x: 414, label: 'Shallows' },
+    { id: 'reeds', x: 770, label: 'Reed bed' },
+    { id: 'deep', x: 1062, label: 'Deep water' },
+  ];
+  c.strokeStyle = 'rgba(255,240,200,0.35)'; c.lineWidth = 2; c.setLineDash([6, 9]);
+  for (const bx of [620, 920]) {
+    c.beginPath(); c.moveTo(bx, WATER_Y + 12); c.lineTo(bx - 46, 612); c.stroke();
+  }
+  c.setLineDash([]);
+  const active = zoneOfX(st.aimX);
+  for (const z of zones) {
+    const on = z.id === active;
+    const wdt = z.label.length * 9.4 + 30;
+    c.fillStyle = on ? 'rgba(201,138,46,0.92)' : 'rgba(18,40,54,0.55)';
+    rr(c, z.x - wdt / 2, WATER_Y + 58, wdt, 27, 13); c.fill();
+    if (on) { c.strokeStyle = '#ffd54a'; c.lineWidth = 2; rr(c, z.x - wdt / 2, WATER_Y + 58, wdt, 27, 13); c.stroke(); }
+    uiText(c, (on ? '◎ ' : '') + z.label, z.x, WATER_Y + 72, 15.5,
+      on ? '#ffffff' : 'rgba(220,238,244,0.9)', 'center', 800);
+  }
+}
+
+// Expanding ripple rings where something breaks or disturbs the surface.
+export function rippleRings(c, x, y, t, power) {
+  const p = power || 1;
+  c.strokeStyle = 'rgba(230,248,252,0.8)'; c.lineWidth = 2.2;
+  for (let i = 0; i < 3; i++) {
+    const r = (14 + ((t * 26 + i * 19) % 57)) * p;
+    c.globalAlpha = Math.max(0, 0.7 * (1 - r / (74 * p)));
+    c.beginPath(); c.ellipse(x, y, r, r * 0.3, 0, 0, Math.PI * 2); c.stroke();
+  }
+  c.globalAlpha = 1;
 }
 
 export function drawDock(c, st, t) {

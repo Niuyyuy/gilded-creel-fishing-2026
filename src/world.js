@@ -78,11 +78,19 @@ export const SHOP = [
 ];
 
 export const WEATHERS = [
-  { id: 'clear', name: 'Clear dawn', biteMul: 1.0, tint: null },
-  { id: 'breeze', name: 'Lake breeze', biteMul: 0.9, tint: null },
-  { id: 'mist', name: 'Morning mist', biteMul: 1.15, tint: 'rgba(220,232,235,0.18)' },
-  { id: 'golden', name: 'Golden hour', biteMul: 1.25, tint: 'rgba(255,180,80,0.12)' },
+  { id: 'clear', name: 'Clear morning', biteMul: 1.0, tint: null },
+  { id: 'breeze', name: 'Afternoon breeze', biteMul: 0.9, tint: null },
+  { id: 'mist', name: 'Misty dawn', biteMul: 1.15, tint: 'rgba(220,232,235,0.18)' },
+  { id: 'golden', name: 'Golden dusk', biteMul: 1.25, tint: 'rgba(255,180,80,0.12)' },
 ];
+
+// The label (and bite rate) follows the clock, dawn to dusk.
+export function weatherForHour(hour) {
+  if (hour < 8.5) return WEATHERS[2];
+  if (hour < 13) return WEATHERS[0];
+  if (hour < 17) return WEATHERS[1];
+  return WEATHERS[3];
+}
 
 export function zoneOfX(x) {
   if (x < 620) return 'shallows';
@@ -127,6 +135,30 @@ export function dayTier(caught, kg, coins) {
   if (score >= 140) return { stars: 3, title: 'Fine Fisher' };
   if (score >= 70) return { stars: 2, title: 'Promising Angler' };
   return { stars: 1, title: 'Quiet Day on the Water' };
+}
+
+// One quest per day, chosen by the day's seed. Bonus pays out at dusk.
+export const QUESTS = [
+  { kind: 'count', label: 'Land 12 fish', target: 12, bonus: 90 },
+  { kind: 'kg', label: 'Fill a 15 kg creel', target: 15, bonus: 90 },
+  { kind: 'species', label: 'Log 5 different species', target: 5, bonus: 80 },
+  { kind: 'rare', label: 'Land a Rare-or-better fish', target: 1, bonus: 80 },
+];
+
+export function questProgress(quest, st) {
+  let cur = 0;
+  if (quest.kind === 'count') cur = st.caught;
+  else if (quest.kind === 'kg') cur = Math.round(st.totalKg * 10) / 10;
+  else if (quest.kind === 'species') {
+    cur = SPECIES.filter((sp) => st.log[sp.id] && st.log[sp.id].count > 0).length;
+  } else if (quest.kind === 'rare') {
+    for (const sp of SPECIES) {
+      if (['Rare', 'Epic', 'Legendary'].includes(sp.rarity) && st.log[sp.id]) {
+        cur += st.log[sp.id].count;
+      }
+    }
+  }
+  return { cur: Math.min(cur, quest.target), target: quest.target, done: cur >= quest.target };
 }
 
 // Rough value of a species at a typical weight, for log/shop flavour text.

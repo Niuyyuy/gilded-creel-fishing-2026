@@ -50,6 +50,8 @@ export const sfx = {
   nibble() { tone(980, 0.08, 'triangle', 0.06, 700); },
   bite() { tone(1180, 0.12, 'square', 0.07, 880); tone(1180, 0.14, 'square', 0.07, 880, 0.13); noiseBurst(0.25, 0.14, 700); },
   hook() { tone(300, 0.18, 'triangle', 0.14, 620); noiseBurst(0.2, 0.12, 800); },
+  perfect() { [988, 1319, 1760].forEach((f, i) => tone(f, 0.22, 'sine', 0.11, null, i * 0.06)); },
+  quest() { [659, 784, 988, 1319].forEach((f, i) => tone(f, 0.34, 'triangle', 0.1, null, i * 0.1)); },
   reelTick() { tone(1400 + Math.random() * 300, 0.03, 'square', 0.025); },
   splash() { noiseBurst(0.4, 0.18, 620); noiseBurst(0.3, 0.1, 1400, 0.05); },
   landed() { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.28, 'triangle', 0.11, null, i * 0.09)); },
