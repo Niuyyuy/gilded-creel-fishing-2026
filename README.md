@@ -13,18 +13,25 @@ water, watch fish shadows circle the bobber, strike when the red **!** pops, the
 win the reeling fight: hold to reel, keep the line tension in the green zone, and
 ease off when the fish telegraphs a surge. Every catch is counted in the creel,
 logged by species, and paid in coins you can spend between casts on better rods,
-lures and line. The day runs 06:00–19:00 — mist at dawn, breeze at noon, golden
-hour at dusk — and ends with a counted summary and a star rating.
+lures and line. The day runs 06:00–19:00 — misty dawn, clear morning,
+afternoon breeze, golden dusk — and ends with a counted summary, the quest
+bonus, and a star rating.
 
 ## How to play
 
-- **Aim** — mouse or ← → chooses where the bobber lands (zone label shows).
+- **Aim** — mouse or ← → chooses where the bobber lands. Cast-zone markers
+  (Shallows / Reed bed / Deep water) sit on the lake; the aimed zone lights gold.
 - **Cast** — hold click / Space to charge power, release to throw.
 - **Wait** — a fish shadow approaches; nibbles tease, then the red **!** pops.
-- **Hook** — click / Space within about a second, or it spits the hook.
+- **Hook** — click / Space within about a second, or it spits the hook. Strike
+  in the gold ⚡ perfect window for a streak and a coin bonus on landing;
+  a miss or a lost fish breaks the streak.
 - **Reel** — hold click / Space to reel. Tension rises while reeling and falls
   when you let go. Keep the needle in the green; in the red the line snaps.
 - **Surge** — a warning flash means the fish is about to run: let go or lose it.
+- **Quest of the day** — the chip under the clock sets one goal per day
+  (land 12 fish, a 15 kg creel, 5 species, or a Rare-or-better fish);
+  finish it and the bonus coins pay out at dusk.
 - **Log & shop** — `L` opens the catch log, `B` the tackle shop (keys `1`–`3` buy).
 - **Keys** — `H` help · `P` pause · `M` mute · `Esc` close panels.
 - Ten original species from Amber Sunperch to the Legendary Gilded Koi, plus the
